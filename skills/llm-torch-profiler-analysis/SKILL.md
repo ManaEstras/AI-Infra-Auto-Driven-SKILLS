@@ -15,10 +15,13 @@ Read [source contracts](../../docs/upstream-source-contracts.md) for dated
 source inspections and version-sensitive profiler APIs. Apply the general
 [dispatch and numerical principles](references/heuristics.md#establish-dispatch-and-numerical-contracts)
 to every model. The [fusion catalog](references/fuse-overlap-catalog.md)
-contains concrete operator families, eligibility examples and storage contracts;
-the [overlap catalog](references/overlap-catalog.md) covers scheduling.
-Consult the model-history knowledge base when detailed PR evidence is needed.
-Source checks and historical captures are not fresh GPU validation.
+(1.23 MB — **search by keyword/grep or targeted line ranges only; never read
+the entire file into context**) contains concrete operator families,
+eligibility examples and storage contracts; the
+[overlap catalog](references/overlap-catalog.md) (351 KB — prefer targeted
+keyword lookup) covers scheduling. Consult the upstream model-history archive
+online when detailed PR evidence is needed. Source checks and historical
+captures are not fresh GPU validation.
 
 ## Choose the evidence
 
@@ -83,7 +86,8 @@ Current Rust ingress also supports start/stop with the same scheduler control.
 Older images may lack these routes; check the actual response. Keyed servers
 need the configured admin/API credential; the bundled helper has no auth flag,
 so use authenticated native control and offline analysis for those captures.
-The host launcher explicitly sets `SGLANG_PROFILE_V2=0`.
+Ensure the target SGLang server runs with `SGLANG_PROFILE_V2=0` when using the
+v1 HTTP capture helper.
 The helper puts its label in `profile_id`, so merging can discover rank files.
 SGLang can emit stage-specific traces; its scheduler stop counter may require
 a final forward to close the window. The helper's SGLang workload adds a guard
@@ -105,8 +109,7 @@ iteration controls differ:
   `torch_profiler_with_stack` defaults true in the inspected source. Frontend
   traces can contain no kernels; select GPU-worker traces for GPU analysis.
   `active_iterations` only takes effect with a warmup/wait schedule; use
-  `max_iterations` to bound workers. The host option is `--profiler-max-iterations`
-  (`--profiler-active-iterations` remains an alias). Two capture rounds require
+  `max_iterations` to bound workers. Two capture rounds require
   [vLLM #57460](https://github.com/vllm-project/vllm/pull/57460), merged
   2026-09-21; older images need separate launches for prefill and decode.
   Keep CPU in `torch_profiler_activities` for source attribution and step
@@ -203,11 +206,13 @@ Load only relevant references:
   dispatch, numerical contracts, validation and their limitations.
 - [vllm-torch-compile-fusions.md](references/vllm-torch-compile-fusions.md):
   current pass registration, platform gates and source patterns.
-- [fuse-overlap-catalog.md](references/fuse-overlap-catalog.md) and
-  [overlap-catalog.md](references/overlap-catalog.md): historical precedents;
-  recheck a PR's current state and target revision before borrowing code.
-  The overlap catalog also covers GPU idle gaps, scheduler overlap, phase
-  graphs, metadata glue graphs, replay streams, PDL and collective dispatch.
+- [fuse-overlap-catalog.md](references/fuse-overlap-catalog.md) (1.23 MB; **strictly
+  keyword-grep / partial section reads only — NEVER read the whole file**) and
+  [overlap-catalog.md](references/overlap-catalog.md) (351 KB; prefer keyword
+  lookup): historical precedents; recheck a PR's current state and target
+  revision before borrowing code. The overlap catalog also covers GPU idle gaps,
+  scheduler overlap, phase graphs, metadata glue graphs, replay streams, PDL
+  and collective dispatch.
 
 Return the trace/report path, framework and available model/server arguments;
 the kernel, overlap-opportunity and fusion-pattern tables; the main exposed

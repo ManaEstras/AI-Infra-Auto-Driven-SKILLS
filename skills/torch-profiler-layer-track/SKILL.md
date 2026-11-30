@@ -23,7 +23,7 @@ before adding layer labels; never reuse a V4 or old V4.1 anchor count blindly.
 
 ## Establish what the labels mean
 
-Use the user's existing local trace, including a Desktop copy when requested.
+Use the user's existing local trace.
 Obtain the layer count from matching model config/source. Identify the rank/GPU,
 execution phase, and one complete forward pass before counting. In speculative
 decoding, separate target verify from draft passes. BS=1 does not imply one

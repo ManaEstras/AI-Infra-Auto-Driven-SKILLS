@@ -1,6 +1,6 @@
 {
   "name": "ai-infra-auto-driven-skills",
-  "description": "Agent-ready LLM serving, SGLang model Day-0 support, profiling, capacity, incident triage, architecture, PR-history, and explainer-video skills.",
+  "description": "Curated, sanitized stdlib-only LLM profiler and serving capacity planning skills.",
   "owner": {
     "name": "BBuf",
     "url": "https://github.com/BBuf"
@@ -9,10 +9,10 @@
     {
       "name": "ai-infra-auto-driven-skills",
       "source": "./",
-      "description": "LLM serving benchmarks, SGLang model Day-0 support, profiling, code review, prod incident triage, PR-history dossiers, and SGLang explainer videos.",
+      "description": "LLM Torch Profiler analysis, layer-level pipeline breakdown, Perfetto layer-track compaction, and serving startup memory capacity planning.",
       "version": "0.10.0",
       "category": "ai-infra",
-      "tags": ["sglang", "day0", "vllm", "tensorrt-llm", "benchmarks", "profiler", "kernel", "moe", "llm-serving", "video"]
+      "tags": ["sglang", "vllm", "tensorrt-llm", "tokenspeed", "profiler", "perfetto", "capacity-planning", "llm-serving"]
     }
   ]
 }
